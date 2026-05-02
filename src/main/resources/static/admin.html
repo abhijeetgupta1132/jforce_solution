@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Admin Panel - Create Event</h2>
+
+<input id="name" placeholder="Event Name"><br><br>
+<input id="date" placeholder="Date"><br><br>
+<input id="location" placeholder="Location"><br><br>
+<input id="details" placeholder="Details"><br><br>
+
+<button onclick="addEvent()">Add Event</button>
+
+<br><br>
+<a href="login.html">Logout</a>
+
+<script>
+    function addEvent() {
+        fetch("/api/events", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                name: document.getElementById("name").value,
+                date: document.getElementById("date").value,
+                location: document.getElementById("location").value,
+                details: document.getElementById("details").value
+            })
+        })
+            .then(res => res.text())
+            .then(msg => {
+                alert(msg);
+            });
+    }
+</script>
+
+</body>
+</html>

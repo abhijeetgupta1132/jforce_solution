@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Events</h2>
+
+<div id="events"></div>
+
+<br><br>
+<a href="login.html">Logout</a>
+
+<script>
+    fetch("/api/events")
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.length === 0) {
+                document.getElementById("events").innerHTML = "No events available";
+                return;
+            }
+
+            let html = "";
+            data.forEach(e => {
+                html += `
+            <div>
+                <h3>${e.name}</h3>
+                <p>${e.date} - ${e.location}</p>
+                <button onclick="book('${e.name}')">Book</button>
+            </div>
+            <hr>
+        `;
+            });
+
+            document.getElementById("events").innerHTML = html;
+        });
+
+    function book(name) {
+        fetch("/api/book/" + name, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username: localStorage.getItem("username"),
+                password: ""
+            })
+        })
+            .then(res => res.text())
+            .then(alert);
+    }
+</script>
+
+</body>
+</html>
